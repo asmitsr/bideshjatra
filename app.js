@@ -125,7 +125,6 @@ const countryName=c=>lang==="bn"?c.bn:c.en;
 const subjectName=s=>lang==="bn"?s[1]:s[2];
 
 let usData=null, selectedSubject="any", selectedCountries=new Set(), compareList=[];
-let shortlist=JSON.parse(localStorage.getItem("bj-shortlist")||"[]");
 let currentResults=[], shownCount=0, lastProfile=null;
 const dirCache={};
 
@@ -137,7 +136,7 @@ function applyLang(){
   $("#langEn").classList.toggle("active",lang==="en");
   $("#uniSearch").placeholder=t().searchPh;
   $("#sscGpa").placeholder=num(4.50,2);$("#hscGpa").placeholder=num(4.50,2);$("#cgpa").placeholder=num(3.50,2);
-  buildSelects();updateSubjectBtn();updateCountryBtn();renderStats();renderShortlistBtn();renderSources();updateScoreField();renderCompareTray();
+  buildSelects();updateSubjectBtn();updateCountryBtn();renderStats();renderSources();updateScoreField();renderCompareTray();
   if(currentResults.length)renderResults(false);
 }
 function renderStats(){
@@ -229,7 +228,7 @@ function matchScore(u,p){
   return Math.max(1,Math.min(99,Math.round(score)));
 }
 function uniCard(u,rank){
-  const url=safeUrl(u.u),saved=shortlist.some(x=>x.n===u.n),inCmp=compareList.some(x=>x.n===u.n);
+  const url=safeUrl(u.u),inCmp=compareList.some(x=>x.n===u.n);
   return `<article class="uni-card">
     <div class="rank-chip${rank<=3?" top":""}">${num(rank)}</div>
     <div class="uni-main">
@@ -245,17 +244,15 @@ function uniCard(u,rank){
       <div class="card-actions">
         <button class="ghost-btn" data-act="details" data-n="${esc(u.n)}">${esc(t().details)}</button>
         ${url?`<a class="ghost-btn" href="${url}" target="_blank" rel="noopener">${esc(t().official)}</a>`:""}
-        <button class="ghost-btn${saved?" saved":""}" data-act="save" data-n="${esc(u.n)}">${esc(saved?t().saved:t().save)}</button>
         <button class="ghost-btn" data-act="compare" data-n="${esc(u.n)}">${esc(inCmp?t().inCompare:t().compare)}</button>
       </div>
     </div></article>`;
 }
 function bindCardActions(root){
   root.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
-    const u=(usData||[]).find(x=>x.n===b.dataset.n)||shortlist.find(x=>x.n===b.dataset.n);
+    const u=(usData||[]).find(x=>x.n===b.dataset.n);
     if(!u)return;
     if(b.dataset.act==="details")openDetail(u);
-    if(b.dataset.act==="save")toggleSave(u);
     if(b.dataset.act==="compare")toggleCompare(u);
   });
 }
@@ -394,12 +391,6 @@ $("#uniSearchBtn").onclick=doSearch;
 $("#uniSearch").addEventListener("input",()=>{clearTimeout(searchDeb);searchDeb=setTimeout(()=>{if($("#uniSearch").value.trim().length>=3)doSearch();},450);});
 $("#uniSearch").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch();});
 
-function toggleSave(u){
-  const i=shortlist.findIndex(x=>x.n===u.n);
-  if(i>=0)shortlist.splice(i,1);else shortlist.push(u);
-  localStorage.setItem("bj-shortlist",JSON.stringify(shortlist));
-  renderShortlistBtn();if(currentResults.length)renderResults(false);
-}
 function toggleCompare(u){
   const i=compareList.findIndex(x=>x.n===u.n);
   if(i>=0)compareList.splice(i,1);else if(compareList.length<3)compareList.push(u);
@@ -461,12 +452,6 @@ function openCompare(){
     ${rows.map(([l,f])=>`<tr><th>${esc(l)}</th>${compareList.map(u=>`<td>${esc(f(u))}</td>`).join("")}</tr>`).join("")}
     </table></div><p class="note">${esc(t().unverified)}</p>`);
 }
-$("#shortlistBtn").onclick=()=>{
-  openModal(`<h3>${esc(t().shortlistTitle)}</h3>`+(shortlist.length
-    ?shortlist.map((u,i)=>uniCard(u,i+1)).join("")
-    :`<p class="note">${esc(t().emptyShortlist)}</p>`));
-  bindCardActions($("#modalBody"));
-};
 $("#langBn").onclick=()=>{lang="bn";localStorage.setItem("bj-lang",lang);applyLang();};
 $("#langEn").onclick=()=>{lang="en";localStorage.setItem("bj-lang",lang);applyLang();};
 
