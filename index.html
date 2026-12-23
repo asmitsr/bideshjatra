@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বিদেশ যাত্রা — BideshJatra</title>
+<meta name="description" content="বাংলাদেশি শিক্ষার্থীদের জন্য বিশ্ববিদ্যালয় খোঁজা — BideshJatra university finder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Cpath d='M50 28 88 44 50 60 12 44Z' fill='white'/%3E%3Cpath d='M28 52v16c0 6 44 6 44 0V52L50 62Z' fill='%23ddd6fe'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 24 90 42 50 60 10 42Z"/><path d="M27 51v17c0 7 46 7 46 0V51L50 62Z" class="l2"/><path d="M84 46v22" class="l3"/></svg></span>
+    <span class="brand-name" data-i18n="brand">বিদেশ যাত্রা</span>
+  </a>
+  <nav class="topnav">
+    <button id="shortlistBtn" class="ghost-btn" type="button"></button>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="langBn" type="button" class="active">বাংলা</button>
+      <button id="langEn" type="button">English</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+      <circle cx="1180" cy="86" r="46" class="sun"/>
+      <path class="bld far" d="M0 420V300h90v-60h70v60h60V250h80v170Z"/>
+      <path class="bld far" d="M1180 420V280h70v-70h60v70h60v140Z"/>
+      <path class="bld main" d="M430 420V300h580v120Z"/>
+      <path class="roof" d="M400 302 720 196l320 106Z"/>
+      <path class="dome" d="M660 210a60 60 0 0 1 120 0Z"/>
+      <rect class="spire" x="716" y="112" width="8" height="48"/>
+      <path class="flag" d="M724 112h44l-10 11 10 11h-44Z"/>
+      <g class="cols"><rect x="470" y="318" width="18" height="102"/><rect x="540" y="318" width="18" height="102"/><rect x="610" y="318" width="18" height="102"/><rect x="812" y="318" width="18" height="102"/><rect x="882" y="318" width="18" height="102"/><rect x="952" y="318" width="18" height="102"/></g>
+      <rect class="door" x="688" y="336" width="64" height="84" rx="30"/>
+      <path class="ground" d="M0 420h1440v-14H0Z"/>
+      <g class="trees"><circle cx="330" cy="330" r="42"/><rect x="324" y="356" width="12" height="52"/><circle cx="1110" cy="330" r="42"/><rect x="1104" y="356" width="12" height="52"/></g>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <h1 data-i18n="heroTitle">তোমার প্রোফাইল দাও, বিশ্ববিদ্যালয় খুঁজে নাও</h1>
+    <p data-i18n="heroSub">SSC ও HSC GPA, ইংরেজি পরীক্ষার স্কোর, সাবজেক্ট আর বাজেট দিলে কোন বিশ্ববিদ্যালয় তোমার জন্য কতটা মানানসই, তা সাজিয়ে দেখানো হবে।</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<main>
+  <section class="card form-card" id="match">
+    <h2 data-i18n="formTitle">প্রোফাইল ম্যাচ</h2>
+    <form id="matchForm" novalidate>
+      <fieldset class="level-box">
+        <legend data-i18n="level">পড়ার স্তর</legend>
+        <div class="level-row">
+          <label class="level-opt"><input type="radio" name="level" value="bachelor" checked><span data-i18n="bachelor">ব্যাচেলর (এইচএসসির পর)</span></label>
+          <label class="level-opt"><input type="radio" name="level" value="master"><span data-i18n="master">মাস্টার্স (স্নাতক শেষের পর)</span></label>
+        </div>
+      </fieldset>
+
+      <div class="grid">
+        <div class="field" id="sscField">
+          <label for="sscGpa" data-i18n="sscGpa">এসএসসি জিপিএ (৫.০০-এর মধ্যে)</label>
+          <input id="sscGpa" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field" id="hscField">
+          <label for="hscGpa" data-i18n="hscGpa">এইচএসসি জিপিএ (৫.০০-এর মধ্যে)</label>
+          <input id="hscGpa" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field hidden" id="cgpaField">
+          <label for="cgpa" data-i18n="cgpa">স্নাতকের সিজিপিএ (৪.০০-এর মধ্যে)</label>
+          <input id="cgpa" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="intake" data-i18n="intake">ইনটেক (পছন্দ)</label>
+          <select id="intake"></select>
+        </div>
+        <div class="field">
+          <label for="subjectBtn" data-i18n="subject">সাবজেক্ট / মেজর</label>
+          <div class="dropdown" id="subjectDrop">
+            <button type="button" class="drop-btn" id="subjectBtn"></button>
+            <div class="drop-panel hidden">
+              <input class="drop-search" type="search">
+              <div class="drop-list"></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="countryBtn" data-i18n="country">দেশ</label>
+          <div class="dropdown" id="countryDrop">
+            <button type="button" class="drop-btn" id="countryBtn"></button>
+            <div class="drop-panel hidden">
+              <input class="drop-search" type="search">
+              <div class="drop-list"></div>
+            </div>
+          </div>
+          <div class="chips" id="countryChips"></div>
+        </div>
+        <div class="field">
+          <label for="testSelect" data-i18n="engTest">ইংরেজি পরীক্ষা</label>
+          <select id="testSelect"></select>
+        </div>
+        <div class="field hidden" id="scoreField">
+          <label for="testScore" id="scoreLabel"></label>
+          <input id="testScore" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="budget" data-i18n="budget">টিউশন বাজেট (USD/বছর)</label>
+          <select id="budget"></select>
+        </div>
+      </div>
+      <p class="form-error hidden" id="formError" role="alert"></p>
+      <button class="primary-btn" type="submit" data-i18n="findBtn">ম্যাচিং বিশ্ববিদ্যালয় দেখো</button>
+    </form>
+  </section>
+
+  <section class="card search-card">
+    <h2 data-i18n="searchTitle">নাম দিয়ে খুঁজো</h2>
+    <div class="search-row">
+      <input id="uniSearch" type="search">
+      <button id="uniSearchBtn" class="primary-btn small" type="button" data-i18n="searchBtn">খুঁজো</button>
+    </div>
+  </section>
+
+  <section id="resultsSection" class="hidden">
+    <div class="results-head">
+      <h2 id="resultsTitle"></h2>
+      <p id="resultsNote" class="note"></p>
+    </div>
+    <div id="results"></div>
+    <button id="loadMore" class="ghost-btn wide hidden" type="button"></button>
+  </section>
+
+  <section class="card sources-card">
+    <h2 data-i18n="sourcesTitle">তথ্যের উৎস</h2>
+    <ul id="sourcesList"></ul>
+    <p class="note" data-i18n="verifyNote">আবেদনের আগে প্রতিটি তথ্য বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইটে যাচাই করে নাও। যেখানে যাচাই করা তথ্য নেই, সেখানে তা স্পষ্ট লেখা আছে।</p>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="brand">বিদেশ যাত্রা</span>
+  <span class="dot">·</span>
+  <span data-i18n="footerNote">বাংলাদেশি শিক্ষার্থীদের জন্য বিশ্ববিদ্যালয় খোঁজা</span>
+</footer>
+
+<div id="compareTray" class="compare-tray hidden"></div>
+<div id="modalWrap" class="modal-wrap hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button id="modalClose" class="modal-close" type="button" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
