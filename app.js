@@ -136,7 +136,7 @@ function applyLang(){
   $("#langBn").classList.toggle("active",lang==="bn");
   $("#langEn").classList.toggle("active",lang==="en");
   $("#uniSearch").placeholder=t().searchPh;
-  $("#sscGpa").placeholder=num(4.39,2);$("#hscGpa").placeholder=num(3.42,2);$("#cgpa").placeholder=num(3.50,2);
+  $("#sscGpa").placeholder=num(4.50,2);$("#hscGpa").placeholder=num(4.50,2);$("#cgpa").placeholder=num(3.50,2);
   buildSelects();updateSubjectBtn();updateCountryBtn();renderStats();renderShortlistBtn();renderSources();updateScoreField();renderCompareTray();
   if(currentResults.length)renderResults(false);
 }
