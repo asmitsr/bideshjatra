@@ -51,7 +51,7 @@ const T={
   budget:"টিউশন বাজেট (USD/বছর)",findBtn:"ম্যাচিং বিশ্ববিদ্যালয় দেখো",searchTitle:"নাম দিয়ে খুঁজো",searchBtn:"খুঁজো",
   searchPh:"বিশ্ববিদ্যালয়ের নাম লেখো",sourcesTitle:"তথ্যের উৎস",
   verifyNote:"আবেদনের আগে প্রতিটি তথ্য বিশ্ববিদ্যালয়ের অফিসিয়াল ওয়েবসাইটে যাচাই করে নাও। যেখানে যাচাই করা তথ্য নেই, সেখানে তা স্পষ্ট লেখা আছে।",
-  footerNote:"বাংলাদেশি শিক্ষার্থীদের জন্য বিশ্ববিদ্যালয় খোঁজা",shortlist:"শর্টলিস্ট",
+  footerNote:"বাংলাদেশি শিক্ষার্থীদের জন্য বিশ্ববিদ্যালয় খোঁজা",
   statUs:"যুক্তরাষ্ট্রের বিশ্ববিদ্যালয়",statCountries:"দেশের তালিকা",statSubject:"সাবজেক্ট",
   anyIntake:"যেকোনো ইনটেক",fall:"ফল (সেপ্টেম্বর)",spring:"স্প্রিং (জানুয়ারি)",summer:"সামার (মে)",
   noLimit:"সীমা নেই",upTo:"পর্যন্ত",allCountries:"সব দেশ",countriesSelected:"টি দেশ বাছাই করা",
@@ -73,7 +73,7 @@ const T={
   weather:"শহরের এখনকার আবহাওয়া",feels:"অনুভূত তাপমাত্রা",humidity:"আর্দ্রতা",wind:"বাতাস",localTime:"স্থানীয় সময়",
   weatherSource:"উৎস: Open-Meteo",map:"মানচিত্রে দেখো",
   compareTitle:"তুলনা",compareBtn:"তুলনা দেখো",clear:"মুছে ফেলো",selected:n=>`${n}টি বাছাই করা`,
-  shortlistTitle:"তোমার শর্টলিস্ট",emptyShortlist:"এখনো কিছু সেভ করোনি। কার্ডে “সেভ করো” চাপলেই এখানে আসবে।",
+  
   remove:"সরাও",noResults:"কোনো বিশ্ববিদ্যালয় পাওয়া যায়নি। নামটা আবার দেখে চেষ্টা করো।",
   loading:"লোড হচ্ছে…",loadFail:"তথ্য লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।",
   sources:["যুক্তরাষ্ট্রের বিশ্ববিদ্যালয়, টিউশন, ভর্তির হার, গ্র্যাজুয়েশন হার — U.S. Department of Education, College Scorecard (অফিসিয়াল ডেটাসেট)।",
@@ -89,7 +89,7 @@ const T={
   budget:"Tuition budget (USD/year)",findBtn:"Show matching universities",searchTitle:"Search by name",searchBtn:"Search",
   searchPh:"Type a university name",sourcesTitle:"Data sources",
   verifyNote:"Verify every detail on the university's official website before applying. Where information is unverified, it is clearly labeled.",
-  footerNote:"University search for Bangladeshi students",shortlist:"Shortlist",
+  footerNote:"University search for Bangladeshi students",
   statUs:"US universities",statCountries:"Countries listed",statSubject:"Subjects",
   anyIntake:"Any intake",fall:"Fall (September)",spring:"Spring (January)",summer:"Summer (May)",
   noLimit:"No limit",upTo:"up to",allCountries:"All countries",countriesSelected:"countries selected",
@@ -111,7 +111,7 @@ const T={
   weather:"Current city weather",feels:"Feels like",humidity:"Humidity",wind:"Wind",localTime:"Local time",
   weatherSource:"Source: Open-Meteo",map:"View on map",
   compareTitle:"Compare",compareBtn:"View compare",clear:"Clear",selected:n=>`${n} selected`,
-  shortlistTitle:"Your shortlist",emptyShortlist:"Nothing saved yet. Tap “Save” on a card and it will appear here.",
+  
   remove:"Remove",noResults:"No university found. Check the name and try again.",
   loading:"Loading…",loadFail:"Could not load data. Check your connection and try again.",
   sources:["US universities, tuition, acceptance and graduation rates — U.S. Department of Education, College Scorecard (official dataset).",
@@ -155,7 +155,6 @@ function buildSelects(){
     `<option value="${v}">${v===0?esc(t().noLimit):"$"+num(v)+" "+esc(t().upTo)}</option>`).join("");budget.value=bv;
 }
 function renderSources(){$("#sourcesList").innerHTML=t().sources.map(s=>`<li>${esc(s)}</li>`).join("");}
-function renderShortlistBtn(){$("#shortlistBtn").textContent=`${t().shortlist} (${num(shortlist.length)})`;}
 
 function setupDropdown(dropId,itemsFn,onPick){
   const drop=$(dropId),panel=drop.querySelector(".drop-panel"),search=drop.querySelector(".drop-search"),list=drop.querySelector(".drop-list");
